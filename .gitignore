@@ -35,6 +35,7 @@ data/raw/
 data/processed/
 data/index/
 models/
+docs/misc
 
 # Logs
 *.log
@@ -42,7 +43,3 @@ logs/
 
 # Jupyter
 .ipynb_checkpoints/
-
-# Miscellaneous
-*.pdf
-*.csv
