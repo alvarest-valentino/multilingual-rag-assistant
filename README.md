@@ -27,7 +27,7 @@ The project will also investigate how different retrieval methods perform in mul
 ## Proposed Technology Stack
 
 | Component | Technology |
-|---|---|
+| --- | --- |
 | Language | Python |
 | Backend | FastAPI |
 | Data validation | Pydantic |
