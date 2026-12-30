@@ -1,7 +1,8 @@
-
 from typing import Literal
-
 from pydantic import BaseModel, Field, field_validator
+
+
+LanguageCode = Literal["id", "en", "zh"]
 
 
 class ChatRequest(BaseModel):
@@ -12,7 +13,10 @@ class ChatRequest(BaseModel):
         min_length=1,
         description="The question to be answered.",
     )
-    answer_language: Literal["id", "en", "zh"]
+    answer_language: LanguageCode = Field(
+        ...,
+        description="The language of the answer.",
+    )
 
     @field_validator("question")
     @classmethod
@@ -31,3 +35,20 @@ class ChatRequest(BaseModel):
         if isinstance(value, str):
             return value.strip().lower()
         return value
+    
+    
+class ChatResponse(BaseModel):
+    """Response schema for the chat endpoint."""
+
+    answer: str = Field(
+        ...,
+        description="The answer to the question.",
+    )
+    answer_language: LanguageCode = Field(
+        ...,
+        description="The language of the answer.",
+    )
+    sources: list[str] = Field(
+        ...,
+        description="List of sources used to generate the answer.",
+    )
