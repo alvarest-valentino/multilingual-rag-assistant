@@ -23,3 +23,11 @@ class ChatRequest(BaseModel):
                 "Question cannot be empty or whitespace only."
             )
         return value
+
+    @field_validator("answer_language", mode="before")
+    @classmethod
+    def normalize_answer_language(cls, value: object) -> object:
+        """Normalize language codes to lowercase before validation."""
+        if isinstance(value, str):
+            return value.strip().lower()
+        return value
