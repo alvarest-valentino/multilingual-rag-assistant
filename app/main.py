@@ -13,11 +13,11 @@ def health_check() -> dict[str, str]:
         "status": "ok",
         "version": app.version,
     }
-    
-    
+
+
 @app.post("/chat")
 def chat_endpoint(request: ChatRequest) -> ChatResponse:
-    """Handle chat requests and return answers (not implemented yet)."""
+    """Handle chat requests and return answers (not implemented)."""
     return ChatResponse(
         answer="Retrieval is not implemented yet.",
         answer_language=request.answer_language,

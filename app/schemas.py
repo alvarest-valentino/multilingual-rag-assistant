@@ -35,8 +35,8 @@ class ChatRequest(BaseModel):
         if isinstance(value, str):
             return value.strip().lower()
         return value
-    
-    
+
+
 class ChatResponse(BaseModel):
     """Response schema for the chat endpoint."""
 
